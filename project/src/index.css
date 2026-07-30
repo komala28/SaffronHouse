@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink-900 font-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  /* Custom gold scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold-500;
+  }
+
+  ::selection {
+    @apply bg-gold-500 text-ink-950;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold-600;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-7 py-3.5 text-sm font-semibold text-ink-950 shadow-gold transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_18px_40px_-10px_rgba(194,147,47,0.6)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-200/30 px-7 py-3.5 text-sm font-semibold text-cream-50 transition-all duration-300 hover:border-gold-400 hover:text-gold-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-800 px-6 py-3 text-sm font-semibold text-ink-800 transition-all duration-300 hover:border-gold-500 hover:bg-gold-500 hover:text-ink-950;
+  }
+
+  .section-title {
+    @apply font-display text-3xl leading-tight text-ink-900 sm:text-4xl lg:text-5xl;
+  }
+
+  .gold-divider {
+    @apply mx-auto mt-6 h-px w-24 bg-gold-gradient;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+
+  .bg-radial-dark {
+    background-image: radial-gradient(ellipse at top, rgba(38,38,43,0.9), rgba(10,10,11,0.97));
+  }
+
+  .hover-zoom {
+    @apply overflow-hidden;
+  }
+  .hover-zoom img {
+    @apply transition-transform duration-700 ease-out;
+  }
+  .hover-zoom:hover img {
+    @apply scale-110;
+  }
+
+  .shimmer-text {
+    background: linear-gradient(90deg, #cfa84f 0%, #f5ecd6 50%, #cfa84f 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Swiper pagination — gold dots */
+.testimonials-swiper .swiper-pagination-bullet {
+  background: rgba(245, 236, 214, 0.3);
+  opacity: 1;
+  width: 9px;
+  height: 9px;
+  transition: all 0.3s ease;
+}
+.testimonials-swiper .swiper-pagination-bullet-active {
+  background: #cfa84f;
+  width: 26px;
+  border-radius: 9999px;
+}
+.testimonials-swiper .swiper-slide {
+  height: auto;
+}
